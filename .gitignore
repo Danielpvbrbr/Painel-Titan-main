@@ -1,0 +1,58 @@
+# Node modules
+node_modules/
+npm-debug.log
+yarn-error.log
+.npm/
+.npmrc
+.yarn-integrity
+.yarn-tarball-cache
+
+# Dependências e dados do Puppeteer/Chromium
+browser/
+.puppeteerrc.js
+
+# Data folder (se você não quer que vá para o Git)
+data/
+cookies/
+dist-frontend/
+dist-electron/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+
+# Editor directories and files
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+.DS_Store
+Thumbs.db
+
+# Electron build output
+release/ # Uma pasta comum para releases
+builder-debug.yml
+builder-effective-config.yaml
+*.blockmap
+*.exe
+*.zip
+*.dmg
+*.AppImage
+
+# Environment variables
+.env
+.env.local
+.env.development
+.env.test
+.env.production
+
+# Other common build/temp files
+.cache/
+temp/
+tmp/
+
+# Local development server
+update-server.js

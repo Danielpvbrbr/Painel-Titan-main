@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Titan</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sortablejs@latest/Sortable.min.js"></script>
+</head>
+<body>
+    <div id="main-top-bar" class="top-bar">
+        <div id="top-bar-drag-region"></div>
+        <div id="mac-controls">
+            <button id="minimize-btn" class="mac-control-button"></button>
+            <button id="maximize-btn" class="mac-control-button"></button>
+            <button id="close-btn" class="mac-control-button"></button>
+        </div>
+    </div>
+    <div id="login-auth-wrapper">
+        <div id="login-container" class="glass-panel">
+            <img src="images/Gerenciador_Titan_Logo.png" alt="Logo" class="login-logo">
+            <div class="auth-tabs-vertical">
+                <button class="auth-tab active" data-target-panel="login-panel">Login</button>
+                <button class="auth-tab" data-target-panel="register-panel-user">Registro</button>
+            </div>
+            <div class="auth-panels-wrapper">
+                <div id="login-panel" class="auth-panel active">
+                    <form id="login-form">
+                        <div class="password-field"><input type="text" id="login-usuario" placeholder="Usuário"></div>
+                        <div class="password-field">
+                            <input type="password" id="login-senha" placeholder="Senha">
+                            <span class="password-toggle-icon" data-target="login-senha"><i class="fas fa-eye"></i></span>
+                        </div>
+                        <button type="submit" id="login-btn" class="btn-primary" style="width: 100%;"><span class="button-text">Entrar</span></button>
+                    </form>
+                </div>
+                <div id="register-panel-user" class="auth-panel">
+                    <form id="user-register-form">
+                        <div class="password-field"><input type="text" id="register-usuario" placeholder="Novo Usuário" required></div>
+                        <div class="password-field">
+                            <input type="password" id="register-senha" placeholder="Senha" required>
+                             <span class="password-toggle-icon" data-target="register-senha"><i class="fas fa-eye"></i></span>
+                        </div>
+                         <div class="password-field">
+                            <input type="password" id="register-senha-confirm" placeholder="Confirme a Senha" required>
+                             <span class="password-toggle-icon" data-target="register-senha-confirm"><i class="fas fa-eye"></i></span>
+                        </div>
+                        <button type="submit" id="register-user-btn" class="btn-primary" style="width: 100%;"><span class="button-text">Registrar</span></button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="app-container" style="display: none;">
+        <div class="tabs-container glass-panel">
+            <button class="tab-button active" data-tab="painel-tab">Painel</button>
+            <button class="tab-button" data-tab="registro-tab">Registrar Conta</button>
+            <button class="tab-button" data-tab="configuracoes-tab">Configurações</button>
+            <button class="tab-button" data-tab="proxies-tab">Proxies</button>
+        </div>
+        <div class="tabs-content-wrapper">
+            <div id="painel-tab" class="tab-content active">
+                 <div id="filter-and-toggle-container" class="glass-panel">
+                    <input type="text" id="filter-input" placeholder="Filtrar por conta ou servidor...">
+                    <div class="action-icons-group">
+                        <button id="toggle-nicks-btn" class="btn-icon" title="Mostrar/Ocultar Nomes">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                        <button id="bulk-edit-scripts-btn" class="btn-icon" title="Editar Automações em Massa">
+                            <i class="fas fa-cogs"></i>
+                        </button>
+                        <button id="bulk-delete-btn" class="btn-icon btn-danger" title="Excluir Selecionadas">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                    <div></div>
+                 </div>
+                 <div id="painel" class="glass-panel"></div>
+            </div>
+            
+            <div id="registro-tab" class="tab-content">
+                <form id="registration-form" class="glass-panel">
+                    <h2>Registrar Conta</h2>
+                    <input type="text" id="register-game-usuario" placeholder="Usuário do Jogo" required>
+                    <div class="password-field">
+                        <input type="password" id="register-game-senha" placeholder="Senha do Jogo" required>
+                        <span class="password-toggle-icon" data-target="register-game-senha"><i class="fas fa-eye"></i></span>
+                    </div>
+                    <input type="text" id="register-game-servidor" placeholder="Servidor (ex: br123)" required>
+                    <div class="form-group checkbox-group">
+                        <input type="checkbox" id="use-proxy-checkbox" checked>
+                        <label for="use-proxy-checkbox">Usar Proxy</label>
+                    </div>
+                    <button type="submit" id="register-btn" class="btn-primary"><span class="button-text">Registrar</span></button>
+                    <hr style="border-color: var(--border-color); width: 100%; margin: 20px 0;">
+                    <button type="button" id="open-bulk-register-modal-btn" class="btn-secondary"><span class="button-text">Registro em Massa</span></button>
+                </form>
+            </div>
+            
+            <div id="configuracoes-tab" class="tab-content">
+                <form id="settings-form" class="glass-panel">
+                    <h2>Configurações</h2>
+                    
+                    <label for="global-concurrency-level" style="display: block; margin-bottom: 8px; color: var(--gold-color); font-weight: 600;">
+                        Contas Simultâneas (Concorrência)
+                    </label>
+
+                    <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 5px;">
+                        <input 
+                            type="number" 
+                            id="global-concurrency-level" 
+                            min="1" 
+                            max="100" 
+                            placeholder="Ex: 30" 
+                            style="width: 120px; text-align: center; font-size: 1.1em; font-weight: bold;"
+                        >
+                        <span style="color: var(--text-secondary); font-size: 0.9em;">contas verificando ao mesmo tempo.</span>
+                    </div>
+
+                    <p style="font-size: 0.85em; color: var(--text-secondary); margin-top: 5px; margin-bottom: 20px; border-left: 3px solid var(--warning-color); padding-left: 10px;">
+                        <i class="fas fa-info-circle"></i> 
+                        Defina quantas contas o robô deve abrir simultaneamente em segundo plano. <br>
+                        <strong>Nota:</strong> Valores altos (ex: 30+) exigem bastante Memória RAM.
+                    </p>
+                    <div class="form-section-title">Intervalos por Servidor</div>
+                    <p style="font-size: 0.9em; color: var(--text-secondary); text-align: center; margin-top: -10px; margin-bottom: 15px;">
+                        Contas em servidores desmarcados não serão atualizadas em segundo plano.
+                    </p>
+                    <div id="server-settings-list" class="scripts-list-container">
+                        <p>Carregando servidores...</p>
+                    </div>
+                    
+                    <button type="submit" id="save-settings-btn" class="btn-primary" style="margin-top: 20px;"><span class="button-text">Salvar</span></button>
+                </form>
+            </div>
+
+            <div id="proxies-tab" class="tab-content">
+                 <div id="proxy-management-panel" class="tab-panel glass-panel">
+                    <h2>Gerenciar Proxies</h2>
+                    <p>Formato: <code>IP:PORTA:USUÁRIO:SENHA</code></p>
+                    <textarea id="proxy-input-textarea" placeholder="Uma proxy por linha..."></textarea>
+                    <div class="modal-buttons">
+                        <button id="save-proxy-btn" class="btn-primary"><span class="button-text">Salvar</span></button>
+                        <button id="list-proxies-btn" class="btn-secondary"><span class="button-text">Listar</span></button>
+                        <button id="bulk-delete-proxies-btn" class="btn-danger" style="margin-left: auto;">Excluir Todos</button>
+                    </div>
+                    <div id="proxy-status-summary">
+                        <p>Total: <span id="total-proxies">0</span></p><p>Vinculadas: <span id="linked-proxies">0</span></p><p>Livres: <span id="free-proxies">0</span></p>
+                    </div>
+                    <ul id="available-proxies-list"></ul>
+                    <div id="proxy-message" class="message" style="visibility: hidden; opacity: 0;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="app-footer-bar" style="display: none;">
+        <div id="app-info-logged-in-content">
+            <div class="info-line"><span class="info-line-text">Usuário: </span><span id="logged-in-user-display"></span></div>
+            <div class="info-line"><span class="info-line-text">Plano: </span><span id="subscription-value"></span></div>
+            <div class="info-line"><span class="info-line-text">Versão: </span><span id="app-version-display"></span></div>
+        </div>
+        <button id="logout-btn-app" class="btn-danger">Sair</button>
+    </div>
+    
+    <div id="edit-modal" class="modal-overlay" style="display: none;">
+        <div id="edit-modal-content" class="modal-content glass-panel"></div>
+    </div>
+    <div id="custom-modal-overlay" class="modal-overlay" style="display: none;">
+        <div id="custom-modal-content" class="modal-content glass-panel">
+            <p id="custom-modal-message"></p>
+            <div class="modal-buttons"><button id="custom-modal-ok-btn" class="btn-primary">OK</button></div>
+        </div>
+    </div>
+
+    <div id="confirm-modal-overlay" class="modal-overlay" style="display: none;">
+        <div id="confirm-modal-content" class="modal-content glass-panel">
+            <p id="confirm-modal-message"></p>
+            <div class="modal-buttons">
+                <button id="confirm-modal-ok-btn" class="btn-primary">Confirmar</button>
+                <button id="confirm-modal-cancel-btn" class="btn-secondary">Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="bulk-register-modal-overlay" class="modal-overlay" style="display: none;">
+        <div id="bulk-register-modal-content" class="modal-content glass-panel">
+            <form id="bulk-registration-form">
+                <h2>Registro em Massa</h2>
+                <textarea id="bulk-accounts-input" placeholder="br123,usuario1,senha123&#10;br124,usuario2,senha456" required></textarea>
+                <div class="form-group checkbox-group">
+                    <input type="checkbox" id="bulk-use-proxy-checkbox" checked>
+                    <label for="bulk-use-proxy-checkbox">Usar Proxy</label>
+                </div>
+                <div id="bulk-registration-message" class="message" style="visibility: hidden;"></div>
+                <div class="modal-buttons">
+                    <button type="submit" id="bulk-register-btn" class="btn-primary"><span class="button-text">Registrar</span></button>
+                    <button type="button" id="bulk-register-modal-close-btn" class="btn-secondary">Fechar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="build-sequence-modal" class="modal-overlay" style="display: none;">
+        <div class="modal-content glass-panel" style="max-width: 800px;">
+            <h2>Configurar Sequência de Construção</h2>
+            <div class="build-sequence-container">
+                <div class="build-column">
+                    <h4>Edifícios Disponíveis</h4>
+                    <ul id="available-buildings-list"></ul>
+                </div>
+                <div class="build-column" id="building-sequence-list-wrapper">
+                    <h4>Sua Sequência</h4>
+                    <ul id="building-sequence-list" class="build-sequence-list"></ul>
+                </div>
+            </div>
+
+            <div class="form-section-title" style="margin-top: 25px;">Gerenciar Modelos</div>
+            <div class="modal-actions-bar">
+                <div class="template-group">
+                    <button id="load-default-template-btn" class="btn-secondary">Carregar Padrão</button>
+                    <button id="open-import-modal-btn" class="btn-secondary">Importar Modelo de Texto</button>
+                </div>
+                <div class="template-group">
+                    <input type="text" id="template-name-input" placeholder="Nome do Modelo">
+                    <button id="save-template-btn" class="btn-primary">Salvar como Modelo</button>
+                </div>
+                <div class="template-group">
+                    <select id="load-template-select">
+                        <option value="">Carregar modelo salvo...</option>
+                    </select>
+                    <button id="load-selected-template-btn" class="btn-secondary" disabled>Carregar</button>
+                    <button id="delete-template-btn" class="btn-icon btn-danger" title="Excluir Modelo Selecionado" disabled><i class="fas fa-trash"></i></button>
+                </div>
+            </div>
+
+            <div class="modal-buttons" style="margin-top: 20px;">
+                <button id="clear-sequence-btn" class="btn-danger">Limpar Sequência</button>
+                <div style="margin-left: auto; display: flex; gap: 10px;">
+                    <button id="save-build-sequence-btn" class="btn-primary">Salvar</button>
+                    <button id="close-build-modal-btn" class="btn-secondary">Fechar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="import-sequence-modal-overlay" class="modal-overlay" style="display: none;">
+        <div class="modal-content glass-panel">
+            <h2>Importar Modelo de Construção</h2>
+            <p>Cole a sequência de construção abaixo e dê um nome para o novo modelo.</p>
+            <div class="form-group">
+                <label for="import-template-name">Nome do Novo Modelo:</label>
+                <input type="text" id="import-template-name" placeholder="Ex: Modelo Rápido">
+            </div>
+            <div class="form-group">
+                <label for="import-sequence-text">Cole a Sequência Aqui:</label>
+                <textarea id="import-sequence-text" rows="10" placeholder="// Construção Madeira 1&#10;Sequência_Construção.push(...);"></textarea>
+            </div>
+            <div class="modal-buttons">
+                <button id="save-imported-sequence-btn" class="btn-primary">Importar e Salvar</button>
+                <button id="close-import-modal-btn" class="btn-secondary">Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="recruit-modal-overlay" class="modal-overlay" style="display: none;">
+        <div class="modal-content glass-panel" style="max-width: 750px;">
+            <h2>Configurar Recrutamento Contínuo</h2>
+            <p>Selecione as unidades que deseja recrutar:</p>
+            <div id="recruit-options-list" class="scripts-list-container"></div>
+            
+            <div class="form-section-title" style="margin-top: 25px;">Gerenciar Modelos</div>
+            <div class="modal-actions-bar">
+                <div class="template-group">
+                    <input type="text" id="recruit-template-name-input" placeholder="Nome do Modelo">
+                    <button id="save-recruit-template-btn" class="btn-primary">Salvar como Modelo</button>
+                </div>
+                <div class="template-group">
+                    <select id="load-recruit-template-select">
+                         <option value="">Carregar modelo salvo...</option>
+                    </select>
+                    <button id="load-selected-recruit-template-btn" class="btn-secondary" disabled>Carregar</button>
+                    <button id="delete-recruit-template-btn" class="btn-icon btn-danger" title="Excluir Modelo Selecionado" disabled><i class="fas fa-trash"></i></button>
+                </div>
+            </div>
+
+            <div class="modal-buttons" style="margin-top: 20px;">
+                <div class="form-group" style="display: flex; align-items: center; gap: 10px; margin-right: auto; margin-bottom: 0;">
+                    <label for="max-queue-size-input" style="white-space: nowrap;">Tamanho máximo da fila:</label>
+                    <input type="number" id="max-queue-size-input" min="1" max="10" value="5" style="width: 80px;">
+                </div>
+                <button id="save-recruit-settings-btn" class="btn-primary">Salvar</button>
+                <button id="close-recruit-modal-btn" class="btn-secondary">Fechar</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="edit-proxy-modal" class="modal-overlay" style="display: none;">
+        <div class="modal-content glass-panel">
+            </div>
+    </div>
+
+    <div id="bulk-scripts-modal-overlay" class="modal-overlay" style="display: none;">
+        <div class="modal-content glass-panel">
+            <h2>Editar Automações em Massa</h2>
+            <p>As configurações abaixo serão aplicadas a todas as contas selecionadas.</p>
+            <div id="bulk-scripts-list" class="scripts-list-container"></div>
+            <div class="modal-buttons">
+                <button id="save-bulk-scripts-btn" class="btn-primary">Salvar e Aplicar</button>
+                <button id="cancel-bulk-scripts-btn" class="btn-secondary">Cancelar</button>
+            </div>
+        </div>
+    </div>
+    
+    <div id="sell-config-modal-overlay" class="modal-overlay" style="display: none;">
+        <div class="modal-content glass-panel">
+            <h2>Configurar Venda por Taxa</h2>
+            <p>Venderá recursos acima da reserva se a taxa for menor ou igual ao limite.</p>
+            
+            <div class="form-group">
+                <label for="sell-reserve-input">Reserva de Recursos (Manter esta quantidade):</label>
+                <input type="number" id="sell-reserve-input" value="10000" min="0" placeholder="Ex: 10000">
+            </div>
+
+             <div class="form-group">
+                <label for="sell-rate-limit-input">Limite da Taxa (Vender se for ≤ que):</label>
+                <input type="number" id="sell-rate-limit-input" value="200" min="1" placeholder="Ex: 200">
+            </div>
+    
+            <div class="modal-buttons" style="margin-top: 20px;">
+                <button id="save-sell-config-btn" class="btn-primary">Salvar Configuração</button>
+                <button id="cancel-sell-config-btn" class="btn-secondary">Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="coleta-config-modal-overlay" class="modal-overlay" style="display: none;">
+        <div class="modal-content glass-panel" style="max-width: 600px;">
+            <h2>Configurar Tropas para Coleta</h2>
+            <p>Marque as tropas que podem ser usadas na coleta. O script dividirá todas as tropas disponíveis e marcadas entre os espaços de coleta livres.</p>
+            
+            <div class="form-section-title">Tropas Disponíveis para Coleta</div>
+            <div id="coleta-troop-config" class="scripts-list-container" style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                </div>
+            
+            <div class="modal-buttons" style="margin-top: 20px;">
+                <button id="save-coleta-config-btn" class="btn-primary">Salvar</button>
+                <button id="cancel-coleta-config-btn" class="btn-secondary">Cancelar</button>
+            </div>
+        </div>
+    </div>
+    
+    <div id="expiry-warning-modal-overlay" class="modal-overlay" style="display: none;">
+         <div id="expiry-warning-modal-content" class="modal-content glass-panel">
+            <h2 id="expiry-warning-title">Aviso</h2>
+            <p id="expiry-warning-message"></p>
+            <div class="modal-buttons">
+                <button id="expiry-warning-ok-btn" class="btn-primary">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <template id="account-row-template">
+        <tr class="account-row">
+            <td class="account-cell"></td>
+            <td class="points-cell"></td>
+            <td class="status-icon-cell" title="Construção"><span class="status-dot"></span></td>
+            <td class="status-icon-cell" title="Recrutamento"><span class="status-dot"></span></td>
+            <td class="data-cell"></td> <td class="data-cell"></td> <td class="data-cell"></td> <td class="data-cell"></td> 
+            <td class="data-cell troop-group-start"></td> <td class="data-cell"></td> <td class="data-cell"></td> <td class="data-cell"></td> 
+            <td class="data-cell"></td> <td class="data-cell"></td> <td class="data-cell"></td> <td class="data-cell"></td>
+            <td class="data-cell"></td> <td class="data-cell"></td> <td class="data-cell"></td> <td class="data-cell"></td>
+            <td class="incomings-cell"></td>
+            <td class="captcha-cell"></td>
+            <td class="status-cell"></td>
+            <td class="actions-cell">
+                <button class="btn-icon" data-action="iniciar" title="Iniciar/Ver Aldeia"><i class="fas fa-play"></i></button>
+                <button class="btn-icon" data-action="coletar" title="Coletar Dados"><i class="fas fa-sync-alt"></i></button>
+                <button class="btn-icon" data-action="editar-conta" title="Editar"><i class="fas fa-pencil-alt"></i></button>
+                <button class="btn-icon btn-danger" data-action="excluir-conta" title="Excluir"><i class="fas fa-trash"></i></button>
+            </td>
+        </tr>
+    </template>
+    <script src="js/renderer.js"></script>
+</body>
+</html>
